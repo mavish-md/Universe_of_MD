@@ -895,3 +895,52 @@ footer {
     }
 
 }
+
+
+/* =================================
+   GALAXY AUDIO CONTROL
+================================= */
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.sound-toggle {
+    padding: 9px 12px;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 6px;
+    background: rgba(5, 20, 38, 0.72);
+    color: var(--cyan);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.sound-toggle:hover {
+    background: rgba(0, 229, 255, 0.12);
+    border-color: var(--cyan);
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.16);
+}
+
+.sound-toggle:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .topbar-actions {
+        gap: 9px;
+    }
+
+    .sound-toggle {
+        padding: 8px 9px;
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+}
+

@@ -289,3 +289,94 @@ exploreBtn.addEventListener("click", function () {
 console.log("MD's World Galaxy Explorer initialized.");
 console.log("Welcome, " + (visitorName || "Explorer") + "!");
 
+
+// =================================
+// GALAXY AUDIO EXPERIENCE
+// =================================
+
+const entrySound = document.getElementById("entrySound");
+const ambientSound = document.getElementById("ambientSound");
+const soundToggle = document.getElementById("soundToggle");
+
+let audioEnabled = true;
+let entryHasStarted = false;
+let entryHasFinished = false;
+
+if (entrySound && ambientSound && soundToggle) {
+    entrySound.volume = 0.68;
+    ambientSound.volume = 0.24;
+
+    function updateSoundButton() {
+        if (!audioEnabled) {
+            soundToggle.textContent = "♫ SOUND OFF";
+            soundToggle.setAttribute("aria-label", "Enable galaxy sound");
+            soundToggle.setAttribute("aria-pressed", "false");
+        } else {
+            soundToggle.textContent = "♫ SOUND ON";
+            soundToggle.setAttribute("aria-label", "Mute galaxy sound");
+            soundToggle.setAttribute("aria-pressed", "true");
+        }
+    }
+
+    async function startGalaxyAudio() {
+        if (!audioEnabled) return;
+
+        try {
+            if (!entryHasFinished) {
+                // The entry sound plays once, then the ambient track begins.
+                await entrySound.play();
+                entryHasStarted = true;
+                updateSoundButton();
+            } else {
+                await ambientSound.play();
+                updateSoundButton();
+            }
+        } catch (error) {
+            // Browsers can block sound until the visitor interacts with the page.
+            audioEnabled = false;
+            soundToggle.textContent = "♫ ENABLE SOUND";
+            soundToggle.setAttribute("aria-label", "Enable galaxy sound");
+            soundToggle.setAttribute("aria-pressed", "false");
+        }
+    }
+
+    entrySound.addEventListener("ended", async () => {
+        entryHasFinished = true;
+        if (audioEnabled) {
+            try {
+                await ambientSound.play();
+                updateSoundButton();
+            } catch (error) {
+                soundToggle.textContent = "♫ ENABLE SOUND";
+            }
+        }
+    });
+
+    // If the entry file is unavailable, don't leave the ambience sequence stuck.
+    entrySound.addEventListener("error", () => {
+        entryHasFinished = true;
+        if (audioEnabled) {
+            ambientSound.play().then(updateSoundButton).catch(() => {
+                audioEnabled = false;
+                soundToggle.textContent = "♫ ENABLE SOUND";
+            });
+        }
+    });
+
+    soundToggle.addEventListener("click", async () => {
+        if (audioEnabled) {
+            audioEnabled = false;
+            entrySound.pause();
+            ambientSound.pause();
+            updateSoundButton();
+            return;
+        }
+
+        audioEnabled = true;
+        await startGalaxyAudio();
+    });
+
+    // Attempt autoplay on entry. If blocked, the visible button enables audio.
+    window.addEventListener("load", startGalaxyAudio, { once: true });
+}
+

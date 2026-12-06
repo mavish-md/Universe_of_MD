@@ -43,9 +43,15 @@
             MD<span>.</span>
         </div>
 
-        <div class="system-status">
-            <span class="status-dot"></span>
-            GALAXY ONLINE
+        <div class="topbar-actions">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                GALAXY ONLINE
+            </div>
+            <button class="sound-toggle" id="soundToggle" type="button"
+                aria-label="Enable galaxy sound" aria-pressed="false">
+                ♫ ENABLE SOUND
+            </button>
         </div>
 
     </header>
@@ -263,6 +269,14 @@
     <!-- =================================
          GALAXY JAVASCRIPT
     ================================== -->
+
+    <!-- GALAXY AUDIO
+         Place these files inside assets/sounds/:
+         galaxy-entry.mp3   = one-time deep-space entry sound
+         galaxy-ambient.mp3 = soft looping galaxy ambience
+    -->
+    <audio id="entrySound" src="assets/sounds/galaxy-entry.mp3" preload="auto"></audio>
+    <audio id="ambientSound" src="assets/sounds/galaxy-ambient.mp3" preload="auto" loop></audio>
 
     <script src="galaxy.js"></script>
 
