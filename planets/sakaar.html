@@ -1,141 +1,415 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="theme-color" content="#0e0a08">
+    <title>Sakaar Gaming Hub | MD's World</title>
 
-    <title>Sakaar | MD's World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="stylesheet" href="planet.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./sakaar/sakaar.css">
+    <script src="./sakaar/sakaar.js" defer></script>
 </head>
 
-<body data-planet="sakaar">
+<body>
 
-    <header>
-        <div class="logo">
-            MD<span>.</span>
+    <!-- BACKGROUND EFFECTS -->
+
+    <div class="background-effects">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="background-grid"></div>
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <header class="topbar">
+
+        <a href="../galaxy.html" class="back-link">
+            <span>←</span>
+            <span>BACK TO GALAXY</span>
+        </a>
+
+        <a href="../index.html" class="brand">
+            <span class="brand-icon">MD</span>
+            <span>MD'S WORLD</span>
+        </a>
+
+        <div class="online-status">
+            <span class="online-dot"></span>
+            <span>ALL SYSTEMS ONLINE</span>
         </div>
 
-        <div class="status">
-            DESTINATION CONNECTED
-        </div>
     </header>
 
-    <main>
 
-        <section class="hero">
+    <main class="dashboard">
 
-            <p class="eyebrow">
-                GALACTIC DESTINATION / FIELD DOSSIER
-            </p>
+        <!-- WELCOME SECTION (CENTERED STACKED LAYOUT) -->
 
-            <h1 id="planetName">
-                Loading...
-            </h1>
+<section class="welcome-section">
 
-            <p class="subtitle" id="planetSubtitle"></p>
+    <div class="welcome-visual">
 
-        </section>
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
 
-        <section class="visual-stage">
+        <div class="visual-core">
+            <span class="core-symbol">S</span>
+        </div>
 
-            <div class="orbit"></div>
+        <div class="floating-label label-top">
+            <span class="online-dot"></span>
+            ARENA ACTIVE
+        </div>
 
-            <div class="orbit second"></div>
+        <div class="floating-label label-bottom">
+            SECTOR 01 // MD SYSTEM
+        </div>
 
-            <div
-                class="planet-orb"
-                id="planetOrb"
-            ></div>
+    </div>
 
-        </section>
+    <div class="welcome-content">
 
-        <section class="briefing-grid">
+        <div class="welcome-label">
+            <span class="label-line"></span>
+            SAKAAR GAMING NETWORK
+            <span class="label-line"></span>
+        </div>
 
-            <div class="panel">
+        <h1>
+            READY TO <span>PLAY?</span>
+        </h1>
 
-                <p class="panel-label">
-                    DESTINATION BRIEFING
-                </p>
+        <p class="welcome-description" id="gameWelcomeText">
+            Welcome to Sakaar. Choose your game,
+            challenge MD and make your mark.
+        </p>
 
-                <p
-                    class="description"
-                    id="planetDescription"
-                ></p>
+        <div class="hero-actions">
+            <a href="#gamesSection" class="explore-button">
+                EXPLORE GAMES
+                <span>↘</span>
+            </a>
+            <div class="hero-badge">
+                <strong>06</strong> GAMES AVAILABLE
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- GAMEPLAY AREA (MOVED ABOVE LIBRARY WHEN ACTIVE) -->
+
+        <section class="game-arena hidden" id="gameArena">
+
+            <div class="game-arena-header">
+
+                <div>
+                    <div class="section-label">ACTIVE GAME SESSION</div>
+
+                    <h2 id="activeGameName">GAME NAME</h2>
+
+                    <p id="activeGameDescription">
+                        Your challenge is ready.
+                    </p>
+                </div>
+
+                <button class="exit-button" id="exitGameButton">
+                    ← EXIT GAME
+                </button>
 
             </div>
 
-            <div class="panel">
 
-                <p class="panel-label">
-                    LOCATION PROFILE
-                </p>
+            <!-- SCOREBOARD -->
 
-                <div class="profile-list">
+            <div class="scoreboard">
 
-                    <div class="profile-item">
-                        <span>WORLD TYPE</span>
-                        <strong id="planetType"></strong>
+                <div class="score-player">
+
+                    <div class="score-avatar" id="scorePlayerAvatar">
+                        P
                     </div>
 
-                    <div class="profile-item">
-                        <span>ENVIRONMENT</span>
-                        <strong id="planetEnvironment"></strong>
+                    <div class="score-details">
+                        <span>PLAYER</span>
+                        <h3 id="scorePlayerName">PLAYER</h3>
                     </div>
 
-                    <div class="profile-item">
-                        <span>KNOWN FOR</span>
-                        <strong id="planetKnownFor"></strong>
+                    <strong id="playerScore">0</strong>
+
+                </div>
+
+
+                <div class="score-versus">VS</div>
+
+
+                <div class="score-player score-md">
+
+                    <strong id="mdScore">0</strong>
+
+                    <div class="score-details">
+                        <span>OPPONENT</span>
+                        <h3>MD</h3>
+                    </div>
+
+                    <div class="score-avatar md-score-avatar">
+                        MD
                     </div>
 
                 </div>
 
             </div>
 
+
+            <!-- GAME MESSAGE -->
+
+            <div class="game-status-panel">
+
+                <div class="game-status-heading">
+                    <span class="online-dot"></span>
+                    <span id="gameStatus">GAME READY</span>
+                </div>
+
+                <p id="gameMessage">
+                    Your game will begin shortly.
+                </p>
+
+            </div>
+
+
+            <!-- GAME RENDER AREA -->
+
+            <div class="game-content" id="gameContent">
+
+                <div class="game-placeholder">
+                    <div class="placeholder-icon">◈</div>
+                    <h3>READY TO PLAY?</h3>
+                    <p>Your game will appear here.</p>
+                </div>
+
+            </div>
+
+
+            <!-- GAME CONTROLS -->
+
+            <div class="game-controls">
+
+                <button class="control-button restart-button" id="restartGameButton">
+                    ↻ RESTART
+                </button>
+
+                <button class="control-button back-button" id="backToGamesButton">
+                    BACK TO GAMES →
+                </button>
+
+            </div>
+
         </section>
 
-        <p class="explorer">
-            EXPLORER IDENTIFIED:
-            <span id="visitorName">Explorer</span>
-        </p>
 
-        <div class="actions">
+        <!-- GAME LIBRARY -->
 
-            <button
-                class="action-btn"
-                id="scanButton"
-            >
-                SCAN DESTINATION
-            </button>
+        <section class="games-section" id="gamesSection">
 
-            <button
-                class="action-btn"
-                id="backToGalaxy"
-            >
-                ← RETURN TO GALAXY
-            </button>
+            <div class="games-heading">
 
-        </div>
+                <div>
+                    <div class="section-label">
+                        GAME LIBRARY
+                    </div>
 
-        <p
-            class="scan-result"
-            id="scanResult"
-            aria-live="polite"
-        ></p>
+                    <h2>Choose your <span>game.</span></h2>
+                </div>
+
+                <p>Pick a challenge and let the competition begin.</p>
+
+            </div>
+
+
+            <div class="games-grid">
+
+                <!-- 01 ROCK PAPER SCISSORS -->
+
+                <button class="game-card" type="button" data-game="rps">
+
+                    <div class="card-top">
+                        <span class="card-number">01 / 06</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                    <div class="card-icon">✊</div>
+
+                    <div class="card-content">
+                        <span class="card-category">QUICK GAME</span>
+                        <h3>Rock Paper Scissors</h3>
+                        <p>Make your move. Can you outsmart MD?</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>PLAY NOW</span>
+                        <span>→</span>
+                    </div>
+
+                </button>
+
+
+                <!-- 02 MEMORY -->
+
+                <button class="game-card" type="button" data-game="memory">
+
+                    <div class="card-top">
+                        <span class="card-number">02 / 06</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                    <div class="card-icon">◈</div>
+
+                    <div class="card-content">
+                        <span class="card-category">MEMORY</span>
+                        <h3>Memory Challenge</h3>
+                        <p>Remember the pattern and test your mind.</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>PLAY NOW</span>
+                        <span>→</span>
+                    </div>
+
+                </button>
+
+
+                <!-- 03 TIC TAC TOE -->
+
+                <button class="game-card" type="button" data-game="tictactoe">
+
+                    <div class="card-top">
+                        <span class="card-number">03 / 06</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                    <div class="card-icon">⊞</div>
+
+                    <div class="card-content">
+                        <span class="card-category">STRATEGY</span>
+                        <h3>Tic Tac Toe</h3>
+                        <p>Think ahead and defeat MD's strategy.</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>PLAY NOW</span>
+                        <span>→</span>
+                    </div>
+
+                </button>
+
+
+                <!-- 04 NUMBER GUESSING -->
+
+                <button class="game-card" type="button" data-game="number">
+
+                    <div class="card-top">
+                        <span class="card-number">04 / 06</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                    <div class="card-icon">#</div>
+
+                    <div class="card-content">
+                        <span class="card-category">LOGIC</span>
+                        <h3>Number Guessing</h3>
+                        <p>Follow the clues to find the hidden number.</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>PLAY NOW</span>
+                        <span>→</span>
+                    </div>
+
+                </button>
+
+
+                <!-- 05 MATH CHALLENGE -->
+
+                <button class="game-card" type="button" data-game="math">
+
+                    <div class="card-top">
+                        <span class="card-number">05 / 06</span>
+                        <span class="card-arrow">↗</span>
+                    </div>
+
+                    <div class="card-icon">∑</div>
+
+                    <div class="card-content">
+                        <span class="card-category">BRAIN POWER</span>
+                        <h3>Math Challenge</h3>
+                        <p>Put your calculation speed to the test.</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>PLAY NOW</span>
+                        <span>→</span>
+                    </div>
+
+                </button>
+
+
+                <!-- 06 ARENA BATTLE -->
+
+                <button class="game-card featured-card" type="button" data-game="battle">
+
+                    <div class="card-top">
+                        <span class="card-number">06 / 06</span>
+                        <span class="featured-label">SPECIAL</span>
+                    </div>
+
+                    <div class="card-icon">⚔</div>
+
+                    <div class="card-content">
+                        <span class="card-category">ULTIMATE CHALLENGE</span>
+                        <h3>Arena Battle</h3>
+                        <p>Enter the battle and challenge MD.</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>PLAY NOW</span>
+                        <span>→</span>
+                    </div>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <div class="footer-brand">
+                <span class="brand-icon">MD</span>
+                <span>MD'S WORLD</span>
+            </div>
+
+            <p>SAKAAR GAMING NETWORK</p>
+
+            <a href="../galaxy.html">RETURN TO GALAXY ↗</a>
+
+        </footer>
 
     </main>
-
-    <footer>
-        MD'S WORLD • GALACTIC EXPLORATION SYSTEM
-    </footer>
-
-    <script src="planet.js"></script>
 
 </body>
 </html>
