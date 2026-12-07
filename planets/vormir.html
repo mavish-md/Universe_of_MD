@@ -1,141 +1,241 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet | MD's World</title>
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <title>Sakaar | MD's World</title>
+        body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background:
+                radial-gradient(ellipse at 50% 40%, #17234b 0%, #090d20 45%, #03050d 100%);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
 
-    <link rel="stylesheet" href="planet.css">
+        /* Star background */
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(2px 2px at 20% 30%, white 50%, transparent 100%),
+                radial-gradient(1px 1px at 70% 20%, white 50%, transparent 100%),
+                radial-gradient(2px 2px at 80% 75%, white 50%, transparent 100%),
+                radial-gradient(1px 1px at 35% 85%, white 50%, transparent 100%),
+                radial-gradient(1px 1px at 55% 55%, white 50%, transparent 100%);
+            background-size: 250px 250px;
+            opacity: 0.65;
+            animation: starsMove 50s linear infinite;
+        }
+
+        @keyframes starsMove {
+            from { transform: translateY(0); }
+            to { transform: translateY(-250px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            padding: 50px 30px;
+            border: 1px solid rgba(153, 180, 255, 0.2);
+            border-radius: 25px;
+            background: rgba(12, 19, 43, 0.75);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 60px rgba(65, 100, 255, 0.12);
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .planet-icon {
+            font-size: 65px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(130, 160, 255, 0.5));
+        }
+
+        .welcome {
+            color: #a9baff;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(35px, 8vw, 55px);
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ffffff, #a8baff, #d6baff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .greeting {
+            color: #c7d1ed;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 10px 18px;
+            border: 1px solid rgba(255, 205, 120, 0.3);
+            border-radius: 30px;
+            background: rgba(255, 190, 90, 0.08);
+            color: #ffd99c;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            color: #9ba9c9;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 490px;
+            margin: 0 auto 30px;
+        }
+
+        .visitor {
+            color: #d9c4ff;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 13px 27px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(100deg, #5268d8, #8657c9);
+            box-shadow: 0 5px 25px rgba(91, 105, 220, 0.3);
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(120, 110, 255, 0.5);
+        }
+
+        .footer {
+            margin-top: 35px;
+            color: #657394;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 22px;
+            }
+
+            .greeting {
+                font-size: 15px;
+            }
+        }
+    </style>
 </head>
 
-<body data-planet="vormir">
+<body>
 
-    <header>
-        <div class="logo">
-            MD<span>.</span>
-        </div>
+    <div class="stars"></div>
 
-        <div class="status">
-            DESTINATION CONNECTED
-        </div>
-    </header>
+    <main class="container">
 
-    <main>
+        <div class="planet-icon">🪐</div>
 
-        <section class="hero">
+        <p class="welcome">A New World Awaits</p>
 
-            <p class="eyebrow">
-                GALACTIC DESTINATION / FIELD DOSSIER
-            </p>
+        <h1 id="planetName">Unknown Planet</h1>
 
-            <h1 id="planetName">
-                Loading...
-            </h1>
-
-            <p class="subtitle" id="planetSubtitle"></p>
-
-        </section>
-
-        <section class="visual-stage">
-
-            <div class="orbit"></div>
-
-            <div class="orbit second"></div>
-
-            <div
-                class="planet-orb"
-                id="planetOrb"
-            ></div>
-
-        </section>
-
-        <section class="briefing-grid">
-
-            <div class="panel">
-
-                <p class="panel-label">
-                    DESTINATION BRIEFING
-                </p>
-
-                <p
-                    class="description"
-                    id="planetDescription"
-                ></p>
-
-            </div>
-
-            <div class="panel">
-
-                <p class="panel-label">
-                    LOCATION PROFILE
-                </p>
-
-                <div class="profile-list">
-
-                    <div class="profile-item">
-                        <span>WORLD TYPE</span>
-                        <strong id="planetType"></strong>
-                    </div>
-
-                    <div class="profile-item">
-                        <span>ENVIRONMENT</span>
-                        <strong id="planetEnvironment"></strong>
-                    </div>
-
-                    <div class="profile-item">
-                        <span>KNOWN FOR</span>
-                        <strong id="planetKnownFor"></strong>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <p class="explorer">
-            EXPLORER IDENTIFIED:
-            <span id="visitorName">Explorer</span>
+        <p class="greeting">
+            Welcome, <span class="visitor" id="visitorName">Traveller</span>!.
+            We're glad you made it here.
         </p>
 
-        <div class="actions">
-
-            <button
-                class="action-btn"
-                id="scanButton"
-            >
-                SCAN DESTINATION
-            </button>
-
-            <button
-                class="action-btn"
-                id="backToGalaxy"
-            >
-                ← RETURN TO GALAXY
-            </button>
-
+        <div class="status">
+            ✦ PLANET UNDER DEVELOPMENT ✦
         </div>
 
-        <p
-            class="scan-result"
-            id="scanResult"
-            aria-live="polite"
-        ></p>
+        <p class="message">
+            This little corner of the universe is still taking shape.
+            We're working on bringing this world to life, with more
+            discoveries, stories and experiences waiting to be explored.
+
+            <br><br>
+
+            Thank you for your patience, traveller.
+            This world will be ready for you soon.
+        </p>
+
+        <a href="../galaxy.html" class="back-btn">
+            ← Return to Galaxy
+        </a>
+
+        <div class="footer">
+            PART OF MD'S WORLD • EXPLORE BEYOND LIMITS
+        </div>
 
     </main>
 
-    <footer>
-        MD'S WORLD • GALACTIC EXPLORATION SYSTEM
-    </footer>
+    <script>
+        // Get visitor name from the starting page
+        const savedName = sessionStorage.getItem("mdVisitorName");
 
-    <script src="planet.js"></script>
+        const visitorName = savedName && savedName.trim()
+            ? savedName.trim()
+            : "Traveller";
+
+        document.getElementById("visitorName").textContent = visitorName;
+
+        // Detect planet name from the current HTML filename
+        const fileName = window.location.pathname
+            .split("/")
+            .pop()
+            .replace(/\.html$/i, "");
+
+        const planetNames = {
+            sakaar: "Sakaar",
+            xandar: "Xandar",
+            titan: "Titan",
+            vormir: "Vormir",
+            ego: "Ego",
+            knowhere: "Knowhere"
+        };
+
+        const planetName = planetNames[fileName.toLowerCase()]
+            || fileName.charAt(0).toUpperCase() + fileName.slice(1);
+
+        document.getElementById("planetName").textContent = planetName;
+        document.title = planetName + " | MD's World";
+    </script>
 
 </body>
 </html>
